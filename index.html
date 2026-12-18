@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>נעלי גל - אתר תרגול</title>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MZ65LPM8');</script>
+<!-- End Google Tag Manager -->
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; background: #f6f6f4; color: #1f1f1f; }
+  header { background: #1f1f1f; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+  header h1 { margin: 0; font-size: 22px; }
+  .note { background: #fff7d6; padding: 10px 24px; font-size: 14px; }
+  main { max-width: 900px; margin: 0 auto; padding: 24px; }
+  h2 { margin-top: 32px; }
+  .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .card h3 { margin: 0 0 6px; }
+  .price { font-weight: bold; margin-bottom: 12px; }
+  button, .btn { background: #1f6feb; color: #fff; border: none; border-radius: 6px; padding: 10px 16px; font-size: 15px; cursor: pointer; text-decoration: none; display: inline-block; }
+  .whatsapp { background: #25d366; }
+  .buy { background: #d9480f; }
+  form { background: #fff; border-radius: 10px; padding: 16px; display: grid; gap: 10px; max-width: 420px; }
+  input, select { padding: 8px; font-size: 15px; }
+  #cart { background: #fff; border-radius: 10px; padding: 16px; }
+  #msg { margin-top: 10px; color: #2b8a3e; font-weight: bold; }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MZ65LPM8"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header>
+  <h1>נעלי גל</h1>
+  <a class="btn whatsapp" id="whatsapp-button" href="https://wa.me/" target="_blank">דברו איתנו בוואטסאפ</a>
+</header>
+<div class="note">זה אתר תרגול ללימוד Google Tag Manager. אין כאן מכירה אמיתית.</div>
+<main>
+  <h2>המוצרים שלנו</h2>
+  <div class="products">
+    <div class="card">
+      <h3>נעלי ריצה</h3>
+      <div class="price">300 ₪</div>
+      <button class="add-to-cart" data-name="נעלי ריצה" data-price="300">הוסף לסל</button>
+    </div>
+    <div class="card">
+      <h3>מגפיים</h3>
+      <div class="price">450 ₪</div>
+      <button class="add-to-cart" data-name="מגפיים" data-price="450">הוסף לסל</button>
+    </div>
+    <div class="card">
+      <h3>סנדלים</h3>
+      <div class="price">150 ₪</div>
+      <button class="add-to-cart" data-name="סנדלים" data-price="150">הוסף לסל</button>
+    </div>
+  </div>
+
+  <h2>הסל שלך</h2>
+  <div id="cart">
+    <div id="cart-items">הסל ריק</div>
+    <p>סך הכול: <span id="cart-total">0</span> ₪</p>
+    <button class="buy" id="buy-button">לתשלום (רכישת ניסיון)</button>
+    <div id="msg"></div>
+  </div>
+
+  <h2>צור קשר</h2>
+  <form id="contact-form">
+    <input name="name" placeholder="שם" required>
+    <select name="city" id="city" required>
+      <option value="">בחר עיר</option>
+      <option value="tel_aviv">תל אביב</option>
+      <option value="jerusalem">ירושלים</option>
+      <option value="haifa">חיפה</option>
+      <option value="beer_sheva">באר שבע</option>
+    </select>
+    <button type="submit">שלח</button>
+    <div id="form-msg"></div>
+  </form>
+</main>
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  var cart = [];
+
+  function renderCart() {
+    var box = document.getElementById('cart-items');
+    if (cart.length === 0) { box.textContent = 'הסל ריק'; }
+    else { box.textContent = cart.map(function (i) { return i.name + ' (' + i.price + ' ₪)'; }).join(', '); }
+    var total = cart.reduce(function (s, i) { return s + i.price; }, 0);
+    document.getElementById('cart-total').textContent = total;
+  }
+
+  document.querySelectorAll('.add-to-cart').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = { name: btn.dataset.name, price: Number(btn.dataset.price) };
+      cart.push(item);
+      renderCart();
+    });
+  });
+
+  // Data layer: the site tells GTM about the purchase, with its value
+  document.getElementById('buy-button').addEventListener('click', function () {
+    if (cart.length === 0) { document.getElementById('msg').textContent = 'הסל ריק, הוסף מוצר קודם.'; return; }
+    var total = cart.reduce(function (s, i) { return s + i.price; }, 0);
+    window.dataLayer.push({
+      event: 'purchase_complete',
+      order_value: total,
+      order_id: 'T' + Date.now()
+    });
+    document.getElementById('msg').textContent = 'תודה! רכישת הניסיון נרשמה, ' + total + ' ₪.';
+    cart = [];
+    renderCart();
+  });
+
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('form-msg').textContent = 'הטופס נשלח. תודה!';
+  });
+</script>
+</body>
+</html>
